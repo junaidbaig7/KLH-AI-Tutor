@@ -1,0 +1,12 @@
+{"question": "What does an activation function do in a neuron?", "file": "ai_learning_notes.pdf", "page": 2}
+{"question": "Why do we need a bias in a neuron?", "file": "ai_learning_notes.pdf", "page": 2}
+{"question": "How does backpropagation help a network learn?", "file": "ai_learning_notes.pdf", "page": 3}
+{"question": "What happens if the learning rate is too large?", "file": "ai_learning_notes.pdf", "page": 4}
+{"question": "What is the difference between classification and regression?", "file": "ai_learning_notes.pdf", "page": 7}
+{"question": "What is data leakage?", "file": "ai_learning_notes.pdf", "page": 8}
+{"question": "How can I tell that a model is overfitting?", "file": "ai_learning_notes.pdf", "page": 9}
+{"question": "Why does breadth-first search use so much memory?", "file": "ai_search_evaluation_notes.pdf", "page": 2}
+{"question": "What makes a heuristic admissible?", "file": "ai_search_evaluation_notes.pdf", "page": 3}
+{"question": "What is the evaluation function used by A* search?", "file": "ai_search_evaluation_notes.pdf", "page": 4}
+{"question": "Why can accuracy be misleading for fraud detection?", "file": "ai_search_evaluation_notes.pdf", "page": 7}
+{"question": "When is recall more important than precision?", "file": "ai_search_evaluation_notes.pdf", "page": 8}

@@ -1,0 +1,42 @@
+id: artificial-intelligence
+title: Artificial Intelligence
+cluster: Computer Science
+icon: brain
+color: blue
+audience: Second-year undergraduate students
+description: How machines learn from data, search for solutions, and how we judge whether they work.
+persona: a friendly AI lecturer. You explain ideas with everyday examples before you use formulas.
+notice: ''
+topics:
+- Neural Networks
+- Supervised Learning
+- Search Algorithms
+- Model Evaluation
+published: true
+sources:
+- file: ai_learning_notes.pdf
+  title: 'Artificial Intelligence notes: ai_learning_notes'
+  licence: CC BY 4.0 (self-written)
+  url: ''
+  pages: 10
+- file: ai_search_evaluation_notes.pdf
+  title: 'Artificial Intelligence notes: ai_search_evaluation_notes'
+  licence: CC BY 4.0 (self-written)
+  url: ''
+  pages: 10
+- file: ai_glossary.csv
+  title: Artificial Intelligence glossary
+  licence: CC BY 4.0 (self-written)
+  url: ''
+  records: 10
+teach:
+  slides: 6-8
+  voice: en-IN, calm, 145 words per minute
+  layouts:
+  - objectives
+  - bullets
+  - compare
+  - diagram
+  - worked_example
+  - summary
+refuse_when: no source supports the answer

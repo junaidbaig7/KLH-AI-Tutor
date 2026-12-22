@@ -1,0 +1,20 @@
+Logic Gates and Boolean Algebra | beginner | When does an AND gate give 1? | Only when all inputs are 1 | When at least one input is 1 | When the inputs are different | When all inputs are 0 | An AND gate gives 1 only when all of its inputs are 1.
+Logic Gates and Boolean Algebra | beginner | Which gate detects that two inputs are different? | XOR | AND | OR | NOR | An XOR gate gives 1 when its two inputs are different.
+Logic Gates and Boolean Algebra | intermediate | Which gates are universal? | NAND and NOR | AND and OR | XOR and NOT | OR and NOT | NAND and NOR can each build every other logic gate.
+Logic Gates and Boolean Algebra | intermediate | By De Morgan's theorem, what is (A · B)'? | A' + B' | A' · B' | A + B | A · B' | The complement of a product is the sum of the complements.
+Logic Gates and Boolean Algebra | exam | What does A · B + A · B' simplify to? | A | B | A · B | 1 | A · (B + B') = A · 1 = A.
+Combinational Circuits | beginner | What does the output of a combinational circuit depend on? | Only the present inputs | The stored state | The clock edge | The previous output | Combinational circuits have no memory.
+Combinational Circuits | beginner | What does a multiplexer do? | Selects one of several inputs | Adds two bits | Stores one bit | Inverts a signal | A multiplexer selects one input and sends it to the output.
+Combinational Circuits | intermediate | How many select lines does a 4-to-1 multiplexer need? | 2 | 4 | 1 | 3 | With n select lines a multiplexer can choose between 2^n inputs.
+Combinational Circuits | intermediate | What are the outputs of a half adder for A = 1 and B = 1? | Sum 0, carry 1 | Sum 1, carry 0 | Sum 1, carry 1 | Sum 0, carry 0 | 1 + 1 is binary 10.
+Combinational Circuits | exam | What can build a full adder? | Two half adders and one OR gate | One half adder and one AND gate | Two OR gates | Two multiplexers and a latch | Two half adders and one OR gate can build a full adder.
+Karnaugh Maps | beginner | How many cells does a 4-variable Karnaugh map have? | 16 | 8 | 4 | 32 | Each cell stands for one of the 16 rows of the truth table.
+Karnaugh Maps | beginner | In which order are rows and columns numbered? | Gray code | Normal binary order | Decimal order | Random order | In Gray code, neighbouring cells differ in only one variable.
+Karnaugh Maps | intermediate | Which group size is not allowed? | 6 | 2 | 4 | 8 | Group sizes must be powers of two.
+Karnaugh Maps | intermediate | How many variables does a group of 4 remove? | 2 | 1 | 4 | 3 | A group of 2 removes one variable, and a group of 4 removes two.
+Karnaugh Maps | exam | F(A, B, C) has 1s in minterms 1, 3, 5 and 7. What is F? | C | A | A · C | B + C | Only C stays at 1 in all four cells.
+Flip-Flops and Sequential Circuits | beginner | What do sequential circuits have that combinational circuits do not? | Memory | Inputs | Logic gates | Outputs | The output of a sequential circuit also depends on the stored state.
+Flip-Flops and Sequential Circuits | beginner | How many bits does one flip-flop store? | 1 | 2 | 4 | 8 | One flip-flop stores exactly one bit.
+Flip-Flops and Sequential Circuits | intermediate | What does a JK flip-flop do when J = K = 1? | Toggles its output | Holds its output | Resets to 0 | Enters a forbidden state | J = K = 1 toggles the output.
+Flip-Flops and Sequential Circuits | intermediate | Why can a synchronous counter run faster? | All flip-flops are clocked together | It has fewer states | It has no clock | It uses latches | In an asynchronous counter the delays of the flip-flops add up.
+Flip-Flops and Sequential Circuits | exam | What is the greatest number of states of a counter with 5 flip-flops? | 32 | 10 | 5 | 25 | A counter with n flip-flops can have at most 2^n states.

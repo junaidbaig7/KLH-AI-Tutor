@@ -1,0 +1,12 @@
+What is conditional probability? | probability_notes | Conditional probability
+Are mutually exclusive events independent? | probability_notes | Independent events
+What do prior and posterior mean in Bayes' theorem? | probability_notes | Bayes' theorem
+When can I use the binomial distribution? | probability_notes | The binomial distribution
+What percentage of values lie within two standard deviations of the mean? | probability_notes | The normal distribution
+How do I calculate a z-score? | probability_notes | The z-score
+Why is the median better than the mean when there are outliers? | statistics_notes | Mean, median and mode
+Why does sample variance divide by n - 1? | statistics_notes | Variance and standard deviation
+Does correlation prove causation? | statistics_notes | Correlation
+What does a p-value tell us? | statistics_notes | The p-value and significance level
+What is the difference between a Type I and a Type II error? | statistics_notes | Type I and Type II errors
+When should I use a t-test instead of a z-test? | statistics_notes | Steps of a hypothesis test

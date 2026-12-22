@@ -1,0 +1,13 @@
+.env
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.DS_Store
+data/database/*
+data/uploads/*
+data/generated/*
+data/models/
+!data/*/.gitkeep
+*.tsbuildinfo

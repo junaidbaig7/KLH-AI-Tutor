@@ -1,0 +1,12 @@
+{"question": "When does an XOR gate output 1?", "file": "logic_and_combinational_notes.pdf", "page": 2}
+{"question": "Why are NAND and NOR called universal gates?", "file": "logic_and_combinational_notes.pdf", "page": 3}
+{"question": "What does De Morgan's theorem say?", "file": "logic_and_combinational_notes.pdf", "page": 4}
+{"question": "What is the difference between a half adder and a full adder?", "file": "logic_and_combinational_notes.pdf", "page": 7}
+{"question": "How many select lines does a multiplexer need?", "file": "logic_and_combinational_notes.pdf", "page": 8}
+{"question": "What does a priority encoder do?", "file": "logic_and_combinational_notes.pdf", "page": 9}
+{"question": "Why does a Karnaugh map use Gray code?", "file": "kmap_and_sequential_notes.pdf", "page": 1}
+{"question": "What group sizes are allowed on a K-map?", "file": "kmap_and_sequential_notes.pdf", "page": 2}
+{"question": "How do don't care conditions help simplification?", "file": "kmap_and_sequential_notes.pdf", "page": 4}
+{"question": "What is the difference between a latch and a flip-flop?", "file": "kmap_and_sequential_notes.pdf", "page": 7}
+{"question": "What happens when J and K are both 1?", "file": "kmap_and_sequential_notes.pdf", "page": 8}
+{"question": "Why is a synchronous counter faster than an asynchronous counter?", "file": "kmap_and_sequential_notes.pdf", "page": 9}

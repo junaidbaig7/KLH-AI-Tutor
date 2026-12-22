@@ -1,0 +1,200 @@
+- topic: Neural Networks
+  difficulty: beginner
+  question: Where does a neural network learn its patterns from?
+  options:
+  - Training examples
+  - Hand-written rules
+  - The test set
+  - The output layer
+  answer: 0
+  explanation: A network learns patterns from training examples instead of following hand-written rules.
+- topic: Neural Networks
+  difficulty: beginner
+  question: What does an activation function do?
+  options:
+  - It turns the weighted sum into the neuron's output
+  - It loads the training data
+  - It chooses the number of layers
+  - It splits the data into sets
+  answer: 0
+  explanation: The neuron computes a sum, and the activation function turns that sum into its output.
+- topic: Neural Networks
+  difficulty: intermediate
+  question: What does ReLU return for an input of -3?
+  options:
+  - '0'
+  - '-3'
+  - '3'
+  - '1'
+  answer: 0
+  explanation: ReLU returns zero for negative sums.
+- topic: Neural Networks
+  difficulty: intermediate
+  question: What is the purpose of backpropagation?
+  options:
+  - To find how much each weight contributed to the loss
+  - To add more hidden layers
+  - To shuffle the training data
+  - To choose the activation function
+  answer: 0
+  explanation: Backpropagation works backwards through the layers to find each weight's share of the loss.
+- topic: Neural Networks
+  difficulty: exam
+  question: Inputs 1 and 2 have weights 0.4 and 0.3, and the bias is 0.1. What does a ReLU neuron output?
+  options:
+  - '1.1'
+  - '1.0'
+  - '0.7'
+  - '0.0'
+  answer: 0
+  explanation: The sum is 0.4 + 0.6 + 0.1 = 1.1, and ReLU keeps positive sums unchanged.
+- topic: Supervised Learning
+  difficulty: beginner
+  question: What are the correct answers in a training set called?
+  options:
+  - Labels
+  - Features
+  - Epochs
+  - Weights
+  answer: 0
+  explanation: Inputs are called features, and correct answers are called labels.
+- topic: Supervised Learning
+  difficulty: beginner
+  question: Which task is regression?
+  options:
+  - Predicting tomorrow's temperature
+  - Marking an email as spam
+  - Recognising a handwritten digit
+  - Choosing one of three species
+  answer: 0
+  explanation: Regression predicts a continuous number, such as a temperature.
+- topic: Supervised Learning
+  difficulty: intermediate
+  question: Which set is used once, at the end, to estimate performance on new data?
+  options:
+  - Test set
+  - Training set
+  - Validation set
+  - Label set
+  answer: 0
+  explanation: The test set is kept for the final estimate.
+- topic: Supervised Learning
+  difficulty: intermediate
+  question: A model has 99% training accuracy and 70% validation accuracy. What is happening?
+  options:
+  - Overfitting
+  - Underfitting
+  - Convergence
+  - Regularisation
+  answer: 0
+  explanation: A large gap between training and validation accuracy is a sign of overfitting.
+- topic: Supervised Learning
+  difficulty: exam
+  question: With price = 20 + 5 × size, what is the squared error for size 10 if the real price is 74?
+  options:
+  - '16'
+  - '4'
+  - '8'
+  - '70'
+  answer: 0
+  explanation: The prediction is 70, the error is 4, and the squared error is 16.
+- topic: Search Algorithms
+  difficulty: beginner
+  question: Which data structure does breadth-first search use?
+  options:
+  - Queue
+  - Stack
+  - Tree map
+  - Heap of weights
+  answer: 0
+  explanation: Breadth-first search uses a first in, first out queue.
+- topic: Search Algorithms
+  difficulty: beginner
+  question: What is a heuristic?
+  options:
+  - An estimate of the remaining cost to the goal
+  - The exact cost from the start
+  - The number of states
+  - A list of visited states
+  answer: 0
+  explanation: A heuristic estimates the remaining cost from a state to the goal.
+- topic: Search Algorithms
+  difficulty: intermediate
+  question: What makes a heuristic admissible?
+  options:
+  - It never overestimates the true remaining cost
+  - It is always zero
+  - It always overestimates
+  - It uses a stack
+  answer: 0
+  explanation: An admissible heuristic never overestimates.
+- topic: Search Algorithms
+  difficulty: intermediate
+  question: Which formula does A* use to rank states?
+  options:
+  - f(n) = g(n) + h(n)
+  - f(n) = g(n) - h(n)
+  - f(n) = h(n) only
+  - f(n) = g(n) × h(n)
+  answer: 0
+  explanation: A* adds the cost so far, g(n), to the estimated cost to go, h(n).
+- topic: Search Algorithms
+  difficulty: exam
+  question: State B has g = 2, h = 6. State C has g = 5, h = 2. Which does A* expand first?
+  options:
+  - C, because its f value is 7
+  - B, because its f value is 8
+  - B, because its g value is smaller
+  - Neither, because h differs
+  answer: 0
+  explanation: 'A* expands the smallest f: C has 7 and B has 8.'
+- topic: Model Evaluation
+  difficulty: beginner
+  question: A test misses a sick patient. What kind of result is this?
+  options:
+  - False negative
+  - False positive
+  - True negative
+  - True positive
+  answer: 0
+  explanation: A false negative is a positive case that the model misses.
+- topic: Model Evaluation
+  difficulty: beginner
+  question: What does accuracy measure?
+  options:
+  - The share of all predictions that are correct
+  - The share of positives that were found
+  - The number of false alarms
+  - The size of the data set
+  answer: 0
+  explanation: Accuracy = (TP + TN) / total.
+- topic: Model Evaluation
+  difficulty: intermediate
+  question: Which formula gives recall?
+  options:
+  - TP / (TP + FN)
+  - TP / (TP + FP)
+  - (TP + TN) / total
+  - FP / (FP + TN)
+  answer: 0
+  explanation: Recall asks how many of the real positives were found.
+- topic: Model Evaluation
+  difficulty: intermediate
+  question: When is accuracy misleading?
+  options:
+  - When the classes are imbalanced
+  - When the test set is large
+  - When precision is high
+  - When there are two classes
+  answer: 0
+  explanation: A model that always predicts the larger class can still score high accuracy.
+- topic: Model Evaluation
+  difficulty: exam
+  question: TP = 40 and FP = 10. What is the precision?
+  options:
+  - '0.80'
+  - '0.67'
+  - '0.85'
+  - '0.25'
+  answer: 0
+  explanation: Precision = 40 / (40 + 10) = 0.80.

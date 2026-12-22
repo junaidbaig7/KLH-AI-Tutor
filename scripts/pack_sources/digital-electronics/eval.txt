@@ -1,0 +1,12 @@
+When does an XOR gate output 1? | logic_and_combinational_notes | Basic logic gates
+Why are NAND and NOR called universal gates? | logic_and_combinational_notes | Universal gates
+What does De Morgan's theorem say? | logic_and_combinational_notes | Boolean laws and De Morgan's theorem
+What is the difference between a half adder and a full adder? | logic_and_combinational_notes | Half adder and full adder
+How many select lines does a multiplexer need? | logic_and_combinational_notes | Multiplexers and demultiplexers
+What does a priority encoder do? | logic_and_combinational_notes | Decoders and encoders
+Why does a Karnaugh map use Gray code? | kmap_and_sequential_notes | What is a Karnaugh map?
+What group sizes are allowed on a K-map? | kmap_and_sequential_notes | Rules for grouping
+How do don't care conditions help simplification? | kmap_and_sequential_notes | Don't care conditions
+What is the difference between a latch and a flip-flop? | kmap_and_sequential_notes | Latches and flip-flops
+What happens when J and K are both 1? | kmap_and_sequential_notes | SR, D, JK and T flip-flops
+Why is a synchronous counter faster than an asynchronous counter? | kmap_and_sequential_notes | Counters and registers

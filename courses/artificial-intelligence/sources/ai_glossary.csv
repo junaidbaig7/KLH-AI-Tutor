@@ -1,0 +1,11 @@
+Term,Meaning,Topic
+Neuron,A unit that adds its weighted inputs and a bias and applies an activation function.,Neural Networks
+Backpropagation,The method that finds how much each weight contributed to the loss.,Neural Networks
+Epoch,One full pass through the training data.,Neural Networks
+Label,The correct answer attached to a training example.,Supervised Learning
+Overfitting,Memorising noise in the training data and performing poorly on new data.,Supervised Learning
+Regularisation,A penalty for model complexity that helps to reduce overfitting.,Supervised Learning
+Heuristic,An estimate of the remaining cost from a state to the goal.,Search Algorithms
+Admissible heuristic,A heuristic that never overestimates the true remaining cost.,Search Algorithms
+Precision,The share of predicted positives that are really positive.,Model Evaluation
+Recall,The share of real positives that the model found.,Model Evaluation

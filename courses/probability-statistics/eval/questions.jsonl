@@ -1,0 +1,12 @@
+{"question": "What is conditional probability?", "file": "probability_notes.pdf", "page": 2}
+{"question": "Are mutually exclusive events independent?", "file": "probability_notes.pdf", "page": 3}
+{"question": "What do prior and posterior mean in Bayes' theorem?", "file": "probability_notes.pdf", "page": 4}
+{"question": "When can I use the binomial distribution?", "file": "probability_notes.pdf", "page": 7}
+{"question": "What percentage of values lie within two standard deviations of the mean?", "file": "probability_notes.pdf", "page": 8}
+{"question": "How do I calculate a z-score?", "file": "probability_notes.pdf", "page": 9}
+{"question": "Why is the median better than the mean when there are outliers?", "file": "statistics_notes.pdf", "page": 1}
+{"question": "Why does sample variance divide by n - 1?", "file": "statistics_notes.pdf", "page": 2}
+{"question": "Does correlation prove causation?", "file": "statistics_notes.pdf", "page": 4}
+{"question": "What does a p-value tell us?", "file": "statistics_notes.pdf", "page": 7}
+{"question": "What is the difference between a Type I and a Type II error?", "file": "statistics_notes.pdf", "page": 8}
+{"question": "When should I use a t-test instead of a z-test?", "file": "statistics_notes.pdf", "page": 9}

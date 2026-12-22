@@ -1,0 +1,42 @@
+id: probability-statistics
+title: Probability and Statistics
+cluster: Mathematics
+icon: sigma
+color: lavender
+audience: First-year undergraduate students
+description: Reason about chance, summarise data, and decide what a sample really tells you.
+persona: a patient statistics tutor. You state each rule in words, then apply it to small numbers.
+notice: ''
+topics:
+- Conditional Probability and Bayes' Theorem
+- Probability Distributions
+- Descriptive Statistics
+- Hypothesis Testing
+published: true
+sources:
+- file: probability_notes.pdf
+  title: 'Probability and Statistics notes: probability_notes'
+  licence: CC BY 4.0 (self-written)
+  url: ''
+  pages: 10
+- file: statistics_notes.pdf
+  title: 'Probability and Statistics notes: statistics_notes'
+  licence: CC BY 4.0 (self-written)
+  url: ''
+  pages: 10
+- file: statistics_glossary.csv
+  title: Probability and Statistics glossary
+  licence: CC BY 4.0 (self-written)
+  url: ''
+  records: 10
+teach:
+  slides: 6-8
+  voice: en-IN, calm, 145 words per minute
+  layouts:
+  - objectives
+  - bullets
+  - compare
+  - diagram
+  - worked_example
+  - summary
+refuse_when: no source supports the answer

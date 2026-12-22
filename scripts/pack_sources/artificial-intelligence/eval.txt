@@ -1,0 +1,12 @@
+What does an activation function do in a neuron? | ai_learning_notes | Weights, bias and activation
+Why do we need a bias in a neuron? | ai_learning_notes | Weights, bias and activation
+How does backpropagation help a network learn? | ai_learning_notes | How a network learns
+What happens if the learning rate is too large? | ai_learning_notes | Learning rate and epochs
+What is the difference between classification and regression? | ai_learning_notes | Classification and regression
+What is data leakage? | ai_learning_notes | Training, validation and test sets
+How can I tell that a model is overfitting? | ai_learning_notes | Overfitting and underfitting
+Why does breadth-first search use so much memory? | ai_search_evaluation_notes | Breadth-first search and depth-first search
+What makes a heuristic admissible? | ai_search_evaluation_notes | Heuristics
+What is the evaluation function used by A* search? | ai_search_evaluation_notes | A* search
+Why can accuracy be misleading for fraud detection? | ai_search_evaluation_notes | Accuracy and its limits
+When is recall more important than precision? | ai_search_evaluation_notes | Precision and recall

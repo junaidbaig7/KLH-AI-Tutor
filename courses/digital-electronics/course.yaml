@@ -1,0 +1,42 @@
+id: digital-electronics
+title: Digital Electronics
+cluster: Electronics
+icon: circuit
+color: mint
+audience: Second-year electronics students
+description: 'From logic gates to counters: how circuits calculate, choose and remember.'
+persona: a practical electronics lab tutor. You connect each rule to what a circuit does.
+notice: ''
+topics:
+- Karnaugh Maps
+- Flip-Flops and Sequential Circuits
+- Logic Gates and Boolean Algebra
+- Combinational Circuits
+published: true
+sources:
+- file: kmap_and_sequential_notes.pdf
+  title: 'Digital Electronics notes: kmap_and_sequential_notes'
+  licence: CC BY 4.0 (self-written)
+  url: ''
+  pages: 10
+- file: logic_and_combinational_notes.pdf
+  title: 'Digital Electronics notes: logic_and_combinational_notes'
+  licence: CC BY 4.0 (self-written)
+  url: ''
+  pages: 10
+- file: digital_glossary.csv
+  title: Digital Electronics glossary
+  licence: CC BY 4.0 (self-written)
+  url: ''
+  records: 10
+teach:
+  slides: 6-8
+  voice: en-IN, calm, 145 words per minute
+  layouts:
+  - objectives
+  - bullets
+  - compare
+  - diagram
+  - worked_example
+  - summary
+refuse_when: no source supports the answer

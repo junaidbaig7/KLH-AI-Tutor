@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+/* The whole palette lives here. Components only use these names. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-bg: #f8fafc;
+  --color-card: #ffffff;
+  --color-surface: #f1f5f9;
+  --color-line: #e2e8f0;
+  --color-primary: #4f7df3;
+  --color-primary-hover: #3b6de0;
+  --color-primary-soft: #eff6ff;
+  --color-primary-light: #dbeafe;
+  --color-lavender: #f3e8ff;
+  --color-violet: #8b5cf6;
+  --color-mint: #dcfce7;
+  --color-green: #16a34a;
+  --color-peach: #fff1e6;
+  --color-ink: #0f172a;
+  --color-ink-2: #475569;
+  --color-muted: #94a3b8;
+  --color-disabled: #cbd5e1;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-error: #dc2626;
+  --color-error-soft: #fef2f2;
+  --color-warning-soft: #fffbeb;
+  --color-info: #2563eb;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px rgb(15 23 42 / 0.06);
+  --animate-fade: fade 0.2s ease-out;
+  --animate-slide-in: slide-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+
+  @keyframes fade {
+    from { opacity: 0; }
+  }
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateX(32px); }
+  }
+}
+
+@layer base {
+  body { @apply bg-bg font-sans text-[15px] leading-relaxed text-ink antialiased; }
+  h1, h2, h3 { @apply tracking-tight text-balance; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  ::selection { background: var(--color-primary-light); }
+}
+
+/* Robot: small transform-only animations */
+.robot-body { animation: bob 4s ease-in-out infinite; }
+.robot-eye { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+.robot-mouth-talk { animation: talk 0.32s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.robot-ear { animation: ear 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.robot-arm-wave { animation: wave 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 90% 90%; }
+.robot-dot { animation: dot 1.2s infinite; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes talk { from { transform: scaleY(0.35); } to { transform: scaleY(1.15); } }
+@keyframes ear { 50% { transform: scale(1.25); } }
+@keyframes wave { 50% { transform: rotate(-14deg); } }
+@keyframes dot { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

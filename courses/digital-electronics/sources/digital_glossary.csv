@@ -1,0 +1,11 @@
+Term,Meaning,Topic
+Truth table,A table that lists the output for every possible combination of inputs.,Logic Gates and Boolean Algebra
+Universal gate,A gate that can build every other logic gate by itself.,Logic Gates and Boolean Algebra
+Multiplexer,A circuit that selects one of several inputs and sends it to a single output.,Combinational Circuits
+Decoder,A circuit that converts an n-bit code into one active output line.,Combinational Circuits
+Full adder,A circuit that adds two bits and a carry input.,Combinational Circuits
+Gray code,A binary order in which neighbouring values differ in only one bit.,Karnaugh Maps
+Don't care condition,An input combination that never happens or whose output does not matter.,Karnaugh Maps
+Flip-flop,An edge-triggered memory element that stores one bit.,Flip-Flops and Sequential Circuits
+Latch,A level-triggered memory element that stores one bit.,Flip-Flops and Sequential Circuits
+Synchronous counter,A counter whose flip-flops all share the same clock signal.,Flip-Flops and Sequential Circuits

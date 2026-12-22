@@ -1,0 +1,200 @@
+- topic: Conditional Probability and Bayes' Theorem
+  difficulty: beginner
+  question: What is the probability of an even number on a fair die?
+  options:
+  - 1/2
+  - 1/3
+  - 1/6
+  - 2/3
+  answer: 0
+  explanation: Three of the six equally likely outcomes are even.
+- topic: Conditional Probability and Bayes' Theorem
+  difficulty: beginner
+  question: What does P(A|B) mean?
+  options:
+  - The probability of A when B is known to have happened
+  - The probability of A or B
+  - The probability of A and B
+  - The probability of B when A has happened
+  answer: 0
+  explanation: Conditional probability updates the chance of A using the information B.
+- topic: Conditional Probability and Bayes' Theorem
+  difficulty: intermediate
+  question: For independent events A and B, what is P(A and B)?
+  options:
+  - P(A) × P(B)
+  - P(A) + P(B)
+  - '0'
+  - P(A) / P(B)
+  answer: 0
+  explanation: The probabilities of independent events multiply.
+- topic: Conditional Probability and Bayes' Theorem
+  difficulty: intermediate
+  question: In Bayes' theorem, what is the prior?
+  options:
+  - The belief before the evidence is seen
+  - The belief after the evidence is seen
+  - The probability of the evidence if A is true
+  - The error of the test
+  answer: 0
+  explanation: The prior P(A) is what we believe before we see the evidence.
+- topic: Conditional Probability and Bayes' Theorem
+  difficulty: exam
+  question: A disease affects 1% of people. A test has 90% sensitivity and a 5% false positive rate. What is P(disease | positive), approximately?
+  options:
+  - 15%
+  - 90%
+  - 95%
+  - 1%
+  answer: 0
+  explanation: 0.009 / 0.0585 = 0.154, which is about 15%.
+- topic: Probability Distributions
+  difficulty: beginner
+  question: What does the binomial distribution count?
+  options:
+  - Successes in a fixed number of independent trials
+  - The time between events
+  - The height of a population
+  - The size of a sample space
+  answer: 0
+  explanation: The binomial distribution counts successes in a fixed number of independent trials.
+- topic: Probability Distributions
+  difficulty: beginner
+  question: About what share of normal values lies within one standard deviation of the mean?
+  options:
+  - 68%
+  - 95%
+  - 50%
+  - 99.7%
+  answer: 0
+  explanation: The rule is 68% within one, 95% within two and 99.7% within three standard deviations.
+- topic: Probability Distributions
+  difficulty: intermediate
+  question: What is the mean of a binomial distribution with n = 10 and p = 0.5?
+  options:
+  - '5'
+  - '2.5'
+  - '10'
+  - '0.5'
+  answer: 0
+  explanation: The mean is n × p = 5.
+- topic: Probability Distributions
+  difficulty: intermediate
+  question: A mark is 75, the mean is 60 and the standard deviation is 10. What is the z-score?
+  options:
+  - '1.5'
+  - '15'
+  - '0.15'
+  - '-1.5'
+  answer: 0
+  explanation: z = (75 - 60) / 10 = 1.5.
+- topic: Probability Distributions
+  difficulty: exam
+  question: A student guesses 4 true or false questions. What is the probability of exactly 3 correct?
+  options:
+  - '0.25'
+  - '0.75'
+  - '0.0625'
+  - '0.5'
+  answer: 0
+  explanation: 4 × 0.0625 = 0.25.
+- topic: Descriptive Statistics
+  difficulty: beginner
+  question: Which measure is the middle value of sorted data?
+  options:
+  - Median
+  - Mean
+  - Mode
+  - Range
+  answer: 0
+  explanation: The median is the middle value after sorting.
+- topic: Descriptive Statistics
+  difficulty: beginner
+  question: Which measure is most affected by an outlier?
+  options:
+  - Mean
+  - Median
+  - Mode
+  - Interquartile range
+  answer: 0
+  explanation: An outlier pulls the mean towards itself but hardly changes the median.
+- topic: Descriptive Statistics
+  difficulty: intermediate
+  question: What is the standard deviation?
+  options:
+  - The square root of the variance
+  - The square of the variance
+  - The largest value minus the smallest
+  - The third quartile minus the first
+  answer: 0
+  explanation: The standard deviation is the square root of the variance.
+- topic: Descriptive Statistics
+  difficulty: intermediate
+  question: What does a correlation coefficient near 0 mean?
+  options:
+  - There is no linear relationship
+  - One variable causes the other
+  - Both variables rise together
+  - One falls as the other rises
+  answer: 0
+  explanation: A value near 0 means that there is no linear relationship.
+- topic: Descriptive Statistics
+  difficulty: exam
+  question: The squared distances from the mean of 8 values add up to 32. What is the population standard deviation?
+  options:
+  - '2'
+  - '4'
+  - '16'
+  - '5.7'
+  answer: 0
+  explanation: The variance is 32 / 8 = 4, and its square root is 2.
+- topic: Hypothesis Testing
+  difficulty: beginner
+  question: What does the null hypothesis usually state?
+  options:
+  - There is no effect or no difference
+  - There is a large effect
+  - The sample is wrong
+  - The p-value is zero
+  answer: 0
+  explanation: The null hypothesis states that there is no effect or no difference.
+- topic: Hypothesis Testing
+  difficulty: beginner
+  question: When do we reject the null hypothesis?
+  options:
+  - When the p-value is at or below alpha
+  - When the p-value is above alpha
+  - When the sample is small
+  - When the mean is zero
+  answer: 0
+  explanation: We reject the null hypothesis when the p-value is less than or equal to alpha.
+- topic: Hypothesis Testing
+  difficulty: intermediate
+  question: What is a Type I error?
+  options:
+  - Rejecting a true null hypothesis
+  - Failing to reject a false null hypothesis
+  - Choosing the wrong sample size
+  - Using a t-test
+  answer: 0
+  explanation: 'A Type I error is a false alarm: the null hypothesis was true.'
+- topic: Hypothesis Testing
+  difficulty: intermediate
+  question: What increases the power of a test?
+  options:
+  - A larger sample
+  - A smaller sample
+  - A larger Type II error
+  - A higher p-value
+  answer: 0
+  explanation: A larger sample increases the power of a test.
+- topic: Hypothesis Testing
+  difficulty: exam
+  question: A sample of 25 has mean 504. The claimed mean is 500 and the known standard deviation is 10. What is z?
+  options:
+  - '2.0'
+  - '0.4'
+  - '4.0'
+  - '1.96'
+  answer: 0
+  explanation: The standard error is 10 / 5 = 2, so z = 4 / 2 = 2.0.
