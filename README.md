@@ -144,3 +144,15 @@ To reset all users, lessons and scores, stop the app and delete `data/database/k
 - Handwriting recognition offline needs macOS. Elsewhere, students type the text.
 - Scanned PDFs without a text layer are refused with a message.
 - Any signed-in student can open every published course. There is no enrolment.
+
+## Hosting on Vercel
+
+`vercel.json` runs the React app and the FastAPI backend in one Vercel project. It needs a Postgres database, because files on Vercel are temporary: connect one (for example Neon) so that `DATABASE_URL` is set. Tables and course packs are created on the first start.
+
+Differences from running it on a Mac:
+
+- No local model, so set `GEMINI_API_KEY` for AI-written lessons. Without it the built-in source-based tutor is used.
+- No recorded macOS voice or Apple handwriting recognition. The browser voice still works; reading photos needs Gemini.
+- Uploads are limited to 4 MB.
+- Only the student demo account is offered. Set `DEMO_ROLES` (and your own `DEMO_PASSWORD`) to change that.
+- Faculty registration is closed until `FACULTY_SIGNUP_CODE` is set.

@@ -17,7 +17,7 @@ health = APIRouter(tags=["System"])
 @router.get("/status")
 def status(user: User = Depends(current_user), db: Session = Depends(get_db)):
     return {**ai_service.status(user.offline_mode, off.kill_switch(db)), "retrieval": "hybrid" if rag_service.embedder() else "keyword",
-            "recorded_voice": voice_service.available()}
+            "recorded_voice": voice_service.available(), "max_upload_mb": settings.max_upload_mb}
 
 
 @router.post("/offline-mode")

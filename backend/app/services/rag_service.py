@@ -11,10 +11,10 @@ from collections import Counter
 from dataclasses import dataclass
 
 import numpy as np
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from ..config import MODELS, settings
+from ..config import BUNDLED_MODEL, MODELS, settings
 from ..models import Chunk, Course
 from ..utils.text import STOP, tokens
 
@@ -23,6 +23,7 @@ _lock = threading.RLock()
 _embedder = None
 _embedder_tried = False
 _indexes: dict[str, "CourseIndex"] = {}
+_versions: dict[str, tuple] = {}
 
 REFUSAL_OFF_TOPIC = ("I can help with your selected course and its learning materials. "
                      "Please ask a question related to this topic.")
@@ -38,7 +39,8 @@ def embedder():
                 try:
                     from fastembed import TextEmbedding
 
-                    _embedder = TextEmbedding(settings.embedding_model, cache_dir=str(MODELS), local_files_only=True)
+                    where = {"specific_model_path": str(BUNDLED_MODEL)} if BUNDLED_MODEL.exists() else {"cache_dir": str(MODELS), "local_files_only": True}
+                    _embedder = TextEmbedding(settings.embedding_model, **where)
                 except Exception as e:  # not downloaded yet, or package missing
                     log.warning("Local embedding model not available, using keyword retrieval (%s)", type(e).__name__)
         return _embedder
@@ -135,7 +137,11 @@ class CourseIndex:
 
 
 def index_for(db: Session, course_id: str) -> CourseIndex:
+    version = tuple(db.execute(select(func.count(), func.max(Chunk.id)).where(Chunk.course_id == course_id)).one())
     with _lock:
+        # Another server instance may have processed new documents since this index was built
+        if course_id in _indexes and _versions.get(course_id) != version:
+            _indexes.pop(course_id)
         if course_id not in _indexes:
             chunks = list(db.scalars(select(Chunk).where(Chunk.course_id == course_id).order_by(Chunk.document_id, Chunk.ord)))
             missing = [c for c in chunks if not c.embedding]
@@ -146,7 +152,7 @@ def index_for(db: Session, course_id: str) -> CourseIndex:
                 db.commit()
             for c in chunks:
                 db.expunge(c)
-            _indexes[course_id] = CourseIndex(course_id, chunks)
+            _indexes[course_id], _versions[course_id] = CourseIndex(course_id, chunks), version
         return _indexes[course_id]
 
 

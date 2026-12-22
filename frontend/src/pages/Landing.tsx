@@ -13,13 +13,13 @@ export function useDemo() {
   const toast = useToast()
   const nav = useNavigate()
   const [busy, setBusy] = useState('')
-  const [enabled, setEnabled] = useState(false)
-  useEffect(() => { api.get<{ demo: boolean }>('/api/auth/options').then((o) => setEnabled(o.demo), () => {}) }, [])
+  const [roles, setRoles] = useState<Role[]>([])
+  useEffect(() => { api.get<{ demo: boolean; demo_roles?: Role[] }>('/api/auth/options').then((o) => setRoles(o.demo_roles ?? (o.demo ? ['student', 'faculty', 'admin'] : [])), () => {}) }, [])
   const enter = async (role: Role, to?: string) => {
     setBusy(role)
     try { signIn(await api.post<Session>('/api/auth/demo', { role })); nav(to ?? (role === 'student' ? '/dashboard' : role === 'faculty' ? '/faculty' : '/admin')) } catch (e) { toast(message(e), 'error') } finally { setBusy('') }
   }
-  return { enter, busy, enabled }
+  return { enter, busy, roles }
 }
 
 const LINES = ['Weights set how strongly one neuron influences the next', 'The neuron adds its weighted inputs and its bias', 'An activation function decides the output']
@@ -42,7 +42,7 @@ export default function Landing() {
             <p className="mt-5 max-w-md text-lg text-ink-2">Pick a topic. The KLH robot builds slides from your course notes, teaches them aloud, and stops when you have a question.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <LinkButton to={user ? '/courses' : '/register'}>Start learning</LinkButton>
-              {demo.enabled && !user && <Button variant="secondary" loading={demo.busy === 'student'} onClick={() => demo.enter('student')}>Try the demo</Button>}
+              {demo.roles.includes('student') && !user && <Button variant="secondary" loading={demo.busy === 'student'} onClick={() => demo.enter('student')}>Try the demo</Button>}
             </div>
           </div>
           <div className="relative rounded-3xl bg-primary-soft p-5 sm:p-8" aria-hidden>
@@ -71,7 +71,7 @@ export default function Landing() {
         <section className="mx-auto grid max-w-6xl gap-8 px-5 py-20 sm:px-8 md:grid-cols-2">
           <div><h2 className="text-3xl font-semibold">A new course is one upload</h2><p className="mt-3 max-w-md text-ink-2">Faculty upload their notes, check what was read, and publish. Lessons, questions and quizzes work at once, with no code to change.</p></div>
           <div className="flex flex-col items-start justify-center gap-3 md:items-end">
-            {demo.enabled && !user ? <><Button variant="secondary" loading={demo.busy === 'faculty'} onClick={() => demo.enter('faculty')}>Open the faculty demo</Button><Button variant="ghost" loading={demo.busy === 'admin'} onClick={() => demo.enter('admin')}>Open the admin demo</Button></> : <LinkButton to={user ? '/courses' : '/register'} variant="secondary">Browse courses</LinkButton>}
+            {demo.roles.includes('faculty') && !user ? <><Button variant="secondary" loading={demo.busy === 'faculty'} onClick={() => demo.enter('faculty')}>Open the faculty demo</Button>{demo.roles.includes('admin') && <Button variant="ghost" loading={demo.busy === 'admin'} onClick={() => demo.enter('admin')}>Open the admin demo</Button>}</> : <LinkButton to={user ? '/courses' : '/register'} variant="secondary">Browse courses</LinkButton>}
           </div>
         </section>
       </main>

@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 
 from . import seed
 from .config import settings
-from .database import init_db
+from .database import init_db, start_lock
 from .routers import auth, courses, faculty, lessons, practice, system
 from .services import rag_service
 from .services.lesson_service import InsufficientMaterial
@@ -20,8 +20,9 @@ log = logging.getLogger("klh")
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    init_db()
-    seed.run()
+    with start_lock():
+        init_db()
+        seed.run()
     rag_service.embed(["warm up"])
     log.info("KLH-AI Tutor is ready")
     yield

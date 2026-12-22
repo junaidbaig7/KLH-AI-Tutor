@@ -1,15 +1,14 @@
-import threading
-
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from ..config import UPLOADS, settings
+from ..config import SERVERLESS, UPLOADS, settings
 from ..database import get_db
-from ..models import Chunk, Course, Document, EvalQuestion, Lesson, User, uid
+from ..models import Chunk, Course, Document, EvalQuestion, Lesson, StoredFile, User, uid
 from ..schemas import CourseIn, EvalIn
 from ..services import course_service, progress_service, rag_service
 from ..services.documents import check_file
+from ..utils import jobs
 from ..utils.security import current_user, faculty_user, owned_course, owns, readable_course
 
 router = APIRouter(prefix="/courses", tags=["Courses"])
@@ -93,6 +92,8 @@ def upload(course_id: str, file: UploadFile = File(...), licence: str = Form("",
     f.write_bytes(data)
     d.path = str(f)
     db.add(d)
+    if SERVERLESS:
+        db.add(StoredFile(path=d.path, data=data))
     db.commit()
     return doc_out(d)
 
@@ -107,6 +108,8 @@ def remove_document(course_id: str, doc_id: str, user: User = Depends(faculty_us
         from pathlib import Path
 
         Path(d.path).unlink(missing_ok=True)
+        if kept := db.get(StoredFile, d.path):
+            db.delete(kept)
     db.delete(d)
     db.commit()
     rag_service.invalidate(course_id)
@@ -122,7 +125,9 @@ def process(course_id: str, user: User = Depends(faculty_user), db: Session = De
     for d in todo:
         d.status = "processing"
     db.commit()
-    threading.Thread(target=course_service.process_course, args=(course_id, [d.id for d in todo]), daemon=True).start()
+    jobs.start(course_service.process_course, course_id, [d.id for d in todo])
+    for d in docs:
+        db.refresh(d)
     return [doc_out(d) for d in docs]
 
 

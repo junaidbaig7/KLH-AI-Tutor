@@ -63,6 +63,14 @@ class Document(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
 
 
+class StoredFile(Base):
+    """Uploaded course files, kept in the database only where the disk is temporary (Vercel)."""
+
+    __tablename__ = "stored_files"
+    path: Mapped[str] = mapped_column(String, primary_key=True)
+    data: Mapped[bytes] = mapped_column(LargeBinary)
+
+
 class Chunk(Base):
     __tablename__ = "chunks"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)

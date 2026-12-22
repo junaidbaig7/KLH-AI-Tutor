@@ -11,3 +11,6 @@ data/generated/*
 data/models/
 !data/*/.gitkeep
 *.tsbuildinfo
+.vercel
+.env*
+!.env.example

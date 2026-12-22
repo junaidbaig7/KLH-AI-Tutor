@@ -1,11 +1,12 @@
 """First-start data: demo accounts, course packs found in courses/, and one published lesson per pack."""
 import logging
+from datetime import timedelta
 
 from sqlalchemy import select
 
-from .config import settings
+from .config import DEMO_ROLES, SERVERLESS, settings
 from .database import SessionLocal
-from .models import Course, Lesson, User
+from .models import Course, Lesson, User, now
 from .services import course_service, lesson_service
 from .services.ai_service import Meta
 from .utils.security import hash_password
@@ -17,7 +18,8 @@ DEMO = {"student": ("Demo Student", "student@klh.demo"), "faculty": ("Demo Facul
 def run():
     with SessionLocal() as db:
         if settings.demo_mode:
-            for role, (name, email) in DEMO.items():
+            for role in DEMO_ROLES:
+                name, email = DEMO[role]
                 if not db.scalar(select(User).where(User.email == email)):
                     db.add(User(name=name, email=email, role=role, password_hash=hash_password(settings.demo_password)))
             db.commit()
@@ -38,8 +40,10 @@ def run():
                 db.commit()
             except lesson_service.InsufficientMaterial as e:
                 log.warning("No example lesson for %s: %s", c.id, e)
-        # A restart can interrupt a build; never leave a page waiting for it
-        for l in db.scalars(select(Lesson).where(Lesson.status == "generating")):
+        # A restart can interrupt a build; never leave a page waiting for it.
+        # With several server instances, a recent build may still be running in another one
+        old = now() - timedelta(minutes=10) if SERVERLESS else now()
+        for l in db.scalars(select(Lesson).where(Lesson.status == "generating", Lesson.created_at <= old)):
             l.status, l.error = "failed", "The server restarted while this lesson was being built. Please generate it again."
         for l in db.scalars(select(Lesson).where(Lesson.audio_status == "recording")):
             l.audio_status = "failed"

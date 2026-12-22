@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ago, levelName, sourceName } from '../../components/common'
 import { Badge, Button, Card, cx, Empty, ErrorBox, Field, FileDrop, IconButton, Input, LinkButton, Modal, Notice, PageHeader, Progress, Select, Spinner } from '../../components/ui'
-import { useToast } from '../../context'
+import { useAuth, useToast } from '../../context'
 import { useLoad } from '../../hooks/useLoad'
 import { api, message } from '../../services/api'
 import type { Doc, Evaluation, FacultyCourse as FC } from '../../types'
@@ -56,13 +56,14 @@ function Documents({ id, onReady, published }: { id: string; onReady: () => void
   const [licence, setLicence] = useState('')
   const [fails, setFails] = useState<string[]>([])
   const toast = useToast()
+  const { status } = useAuth()
   const working = data?.some((d) => d.status === 'processing')
   useEffect(() => {
     if (!working) return
     const t = setInterval(async () => { const d = await api.get<Doc[]>(`/api/courses/${id}/documents`).catch(() => null); if (d) { setData(d); if (!d.some((x) => x.status === 'processing')) onReady() } }, 800)
     return () => clearInterval(t)
   }, [working, id, setData, onReady])
-  const process = async () => { try { setData(await api.post<Doc[]>(`/api/courses/${id}/process`)) } catch (e) { toast(message(e), 'error') } }
+  const process = async () => { try { const d = await api.post<Doc[]>(`/api/courses/${id}/process`); setData(d); if (!d.some((x) => x.status === 'processing')) onReady() } catch (e) { toast(message(e), 'error') } }
   async function add(files: File[]) {
     const bad: string[] = []
     let ok = 0
@@ -82,7 +83,7 @@ function Documents({ id, onReady, published }: { id: string; onReady: () => void
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.4fr]">
       <div className="space-y-5">
-        <FileDrop multiple accept=".pdf,.txt,.md,.csv,.json,.html,.htm" hint="PDF, TXT, MD, CSV, JSON or HTML, up to 20 MB each" onFiles={add} disabled={!!up} />
+        <FileDrop multiple accept=".pdf,.txt,.md,.csv,.json,.html,.htm" hint={`PDF, TXT, MD, CSV, JSON or HTML, up to ${status?.max_upload_mb ?? 20} MB each`} onFiles={add} disabled={!!up} />
         {up && <div role="status"><p className="mb-2 truncate text-sm">Uploading {up.name}</p><Progress value={up.pct} label="Upload progress" /></div>}
         {fails.map((f) => <ErrorBox key={f} text={f} />)}
         <Field label="Licence of the files" hint="Recorded with the next files you upload.">{(x) => <Input id={x} value={licence} onChange={(e) => setLicence(e.target.value)} placeholder="For example: CC BY 4.0" maxLength={120} />}</Field>

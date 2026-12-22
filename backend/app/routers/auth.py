@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..config import settings
+from ..config import DEMO_ROLES, SERVERLESS, settings
 from ..database import get_db
 from ..models import User
 from ..schemas import DemoLogin, Login, Refresh, Register
@@ -25,11 +25,13 @@ def session(u: User) -> dict:
 
 @router.get("/options")
 def options():
-    return {"demo": settings.demo_mode, "faculty_code_required": bool(settings.faculty_signup_code)}
+    return {"demo": bool(DEMO_ROLES), "demo_roles": DEMO_ROLES, "faculty_code_required": bool(settings.faculty_signup_code) or SERVERLESS}
 
 
 @router.post("/register", status_code=201)
 def register(body: Register, db: Session = Depends(get_db)):
+    if body.role == "faculty" and SERVERLESS and not settings.faculty_signup_code:
+        raise HTTPException(403, "Faculty registration is closed on this site.")
     if body.role == "faculty" and settings.faculty_signup_code and not hmac.compare_digest(body.faculty_code.encode(), settings.faculty_signup_code.encode()):
         raise HTTPException(403, "The faculty access code is not correct.")
     if db.scalar(select(User).where(User.email == body.email)):
@@ -50,7 +52,7 @@ def login(body: Login, db: Session = Depends(get_db)):
 
 @router.post("/demo")
 def demo(body: DemoLogin, db: Session = Depends(get_db)):
-    u = db.scalar(select(User).where(User.email == DEMO[body.role][1])) if settings.demo_mode else None
+    u = db.scalar(select(User).where(User.email == DEMO[body.role][1])) if body.role in DEMO_ROLES else None
     if not u:
         raise HTTPException(403, "Demo access is switched off.")
     return session(u)

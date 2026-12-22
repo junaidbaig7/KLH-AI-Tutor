@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from ..config import COURSES
 from ..database import SessionLocal
-from ..models import BankQuestion, Chunk, Course, Document, EvalQuestion, User
+from ..models import BankQuestion, Chunk, Course, Document, EvalQuestion, StoredFile, User
 from ..schemas import LEVELS
 from . import rag_service as rag
 from .documents import check_file, extract_chunks
@@ -36,13 +36,18 @@ def process_document(db: Session, doc: Document):
     doc.status, doc.error = "processing", ""
     db.commit()
     try:
-        chunks, pages, removed = extract_chunks(Path(doc.path))
+        f = Path(doc.path)
+        if not f.exists() and (kept := db.get(StoredFile, doc.path)):  # uploaded through another server instance
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(kept.data)
+        chunks, pages, removed = extract_chunks(f)
         if not chunks:
             raise ValueError("No readable text was found. Scanned PDFs need to be converted to text first.")
         db.execute(delete(Chunk).where(Chunk.document_id == doc.id))
         vecs = rag.embed([f"{c['section']} - {c['heading']}. {c['text']}" for c in chunks])
         for i, c in enumerate(chunks):
-            db.add(Chunk(course_id=doc.course_id, document_id=doc.id, document_name=doc.filename, ord=i, embedding=vecs[i].tobytes() if vecs is not None else None, **c))
+            db.add(Chunk(course_id=doc.course_id, document_id=doc.id, document_name=doc.filename, ord=i, embedding=vecs[i].tobytes() if vecs is not None else None,
+                         **{k: v.replace("\0", "") if isinstance(v, str) else v for k, v in c.items()}))  # Postgres refuses NUL characters
         doc.status, doc.pages, doc.chunk_count, doc.flagged = "ready", pages, len(chunks), removed
     except ValueError as e:
         doc.status, doc.error = "failed", str(e)

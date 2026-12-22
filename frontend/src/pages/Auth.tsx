@@ -58,10 +58,10 @@ export default function Auth({ mode }: { mode: 'login' | 'register' }) {
             <Button type="submit" className="w-full" loading={busy}>{reg ? 'Create account' : 'Log in'}</Button>
           </form>
           <p className="mt-6 text-center text-sm text-ink-2">{reg ? 'Already have an account?' : 'New here?'} <Link to={reg ? '/login' : '/register'} state={{ from }} className="font-medium text-info hover:underline">{reg ? 'Log in' : 'Create an account'}</Link></p>
-          {demo.enabled && (
+          {demo.roles.length > 0 && (
             <div className="mt-8 border-t border-line pt-6">
               <p className="mb-3 text-center text-sm text-ink-2">Or open a demo account</p>
-              <div className="grid grid-cols-3 gap-2">{(['student', 'faculty', 'admin'] as const).map((r) => <Button key={r} small variant="secondary" loading={demo.busy === r} onClick={() => demo.enter(r, r === 'student' ? from : undefined)}><span className="capitalize">{r}</span></Button>)}</div>
+              <div className="flex gap-2">{demo.roles.map((r) => <Button className="flex-1" key={r} small variant="secondary" loading={demo.busy === r} onClick={() => demo.enter(r, r === 'student' ? from : undefined)}><span className="capitalize">{r}</span></Button>)}</div>
             </div>
           )}
         </div>

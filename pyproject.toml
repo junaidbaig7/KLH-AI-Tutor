@@ -1,0 +1,29 @@
+# Used by Vercel only: a smaller set of packages than backend/requirements.txt, to stay under its 500 MB limit.
+# No FAISS (the same exact search runs in numpy), no Apple OCR, and a PyMuPDF from before it bundled layout models.
+[project]
+name = "klh-ai-tutor"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "SQLAlchemy>=2.0.36",
+    "psycopg[binary]>=3.2",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "python-multipart>=0.0.17",
+    "PyJWT>=2.10",
+    "bcrypt>=4.2",
+    "httpx>=0.27",
+    "PyYAML>=6.0",
+    "PyMuPDF>=1.24,<1.27",
+    "python-pptx>=1.0.2",
+    "Pillow>=11",
+    "numpy>=2.0",
+    "fastembed>=0.5",
+]
+
+[tool.vercel]
+entrypoint = "vercel_app:app"
+
+[tool.vercel.scripts]
+build = "python scripts/vercel_build.py"

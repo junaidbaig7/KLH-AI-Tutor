@@ -46,7 +46,7 @@ export interface Report {
 }
 export interface Status {
   state: 'online' | 'offline' | 'unavailable'; label: string; detail: string; gemini_configured: boolean; gemini_model: string; local_model: string | null
-  offline_mode: boolean; kill_switch: boolean; retrieval: 'hybrid' | 'keyword'; recorded_voice: boolean
+  offline_mode: boolean; kill_switch: boolean; retrieval: 'hybrid' | 'keyword'; recorded_voice: boolean; max_upload_mb?: number
 }
 export interface Doc { id: string; filename: string; size: number; pages: number; chunk_count: number; flagged: number; status: 'uploaded' | 'processing' | 'ready' | 'failed'; error: string; licence: string }
 export interface ClassReport {

@@ -1,22 +1,24 @@
 import re
-import threading
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import FileResponse, Response
 from sqlalchemy import select
-from sqlalchemy.dialects.sqlite import insert
+from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.dialects.sqlite import insert as lite_insert
 from sqlalchemy.orm import Session
 
 from ..config import GENERATED
-from ..database import get_db
+from ..database import POSTGRES, get_db
 from ..models import Course, Lesson, LessonProgress, User
 from ..schemas import CheckAnswers, GenerateLesson, LessonEdit, Position
 from ..services import lesson_service, ppt_service, progress_service, quiz_service, voice_service
 from ..services import offline_service as off
 from ..services.ai_service import Meta
+from ..utils import jobs
 from ..utils.security import current_user, faculty_user, owned_course, owns, readable_course
 from .courses import lesson_card
 
+insert = pg_insert if POSTGRES else lite_insert
 router = APIRouter(prefix="/lessons", tags=["Lessons"])
 
 
@@ -126,7 +128,7 @@ def record(lesson_id: str, user: User = Depends(current_user), db: Session = Dep
     if l.audio_status != "recording":
         l.audio_status = "recording"
         db.commit()
-        threading.Thread(target=voice_service.record_lesson, args=(l.id, user.id), daemon=True).start()
+        jobs.start(voice_service.record_lesson, l.id, user.id)
     return {"audio_status": "recording"}
 
 

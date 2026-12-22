@@ -7,7 +7,6 @@ Three writers share one skeleton and one fact check:
 """
 import logging
 import re
-import threading
 import time
 
 from pydantic import BaseModel, Field
@@ -17,6 +16,7 @@ from ..config import GENERATED, settings
 from ..database import SessionLocal
 from ..models import Chunk, Course, Lesson, LessonProgress, User
 from ..schemas import Bullet, CheckQuestion, LessonData, Slide, Source
+from ..utils import jobs
 from ..utils.text import ANAPHORA, EXAMPLE, TAKEAWAY, overlap, sentences, shorten, speakable
 from . import offline_service as off
 from . import rag_service as rag
@@ -467,7 +467,8 @@ def start(db: Session, course: Course, user: User, topic: str, level: str, durat
     lesson = Lesson(course_id=course.id, topic=topic.strip(), level=level, duration=duration, title=topic.strip(), created_by=user.id, stage="Starting")
     db.add(lesson)
     db.commit()
-    threading.Thread(target=generate, args=(lesson.id, user.id, off.is_offline(db, user)), daemon=True).start()
+    jobs.start(generate, lesson.id, user.id, off.is_offline(db, user))
+    db.refresh(lesson)
     return lesson
 
 
